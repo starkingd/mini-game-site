@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="一个可以通过 GitHub 仓库自动部署到 Cloudflare Pages 的个人项目主页。">
+    <title>GitHub 项目主页</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="topbar" aria-label="站点导航">
+      <a class="brand" href="#top" aria-label="回到首页">
+        <span class="brand-mark">GH</span>
+        <span>GitHub Web</span>
+      </a>
+      <nav class="nav-links" aria-label="页面区块">
+        <a href="#projects">项目</a>
+        <a href="#deploy">部署</a>
+        <a href="#contact">联系</a>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow">Cloudflare Pages + GitHub</p>
+          <h1 id="hero-title">把你的 GitHub 项目变成一个高速网页</h1>
+          <p class="hero-text">
+            这是一个轻量静态主页模板。推送到 GitHub 后，Cloudflare Pages 会在每次更新时自动发布。
+          </p>
+          <div class="actions">
+            <a class="button primary" href="#deploy">查看部署参数</a>
+            <a class="button secondary" href="https://github.com/" target="_blank" rel="noreferrer">打开 GitHub</a>
+          </div>
+        </div>
+        <figure class="hero-visual" aria-label="部署流程示意">
+          <div class="flow-card github-card">
+            <span class="card-label">GitHub</span>
+            <strong>push main</strong>
+            <small>提交网页文件</small>
+          </div>
+          <div class="connector" aria-hidden="true"></div>
+          <div class="flow-card cloudflare-card">
+            <span class="card-label">Cloudflare</span>
+            <strong>Pages deploy</strong>
+            <small>自动生成 pages.dev 地址</small>
+          </div>
+        </figure>
+      </section>
+
+      <section class="section" id="projects" aria-labelledby="projects-title">
+        <div class="section-heading">
+          <p class="eyebrow">Showcase</p>
+          <h2 id="projects-title">项目展示</h2>
+        </div>
+        <div class="project-grid">
+          <article class="project-card">
+            <div class="project-icon">01</div>
+            <h3>主页介绍</h3>
+            <p>放你的个人简介、项目截图、下载入口或游戏说明。</p>
+          </article>
+          <article class="project-card">
+            <div class="project-icon">02</div>
+            <h3>GitHub 仓库</h3>
+            <p>把仓库地址、版本说明和开源协议放在这里，方便访问者快速找到代码。</p>
+          </article>
+          <article class="project-card">
+            <div class="project-icon">03</div>
+            <h3>Cloudflare 发布</h3>
+            <p>连接仓库后，每次 push 都会触发部署，也会给 Pull Request 创建预览链接。</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section deploy-panel" id="deploy" aria-labelledby="deploy-title">
+        <div>
+          <p class="eyebrow">Deploy Settings</p>
+          <h2 id="deploy-title">Cloudflare Pages 参数</h2>
+          <p>
+            在 Cloudflare 新建 Pages 项目并导入 GitHub 仓库时，按下面填写即可。
+          </p>
+        </div>
+        <dl class="settings-list">
+          <div>
+            <dt>Production branch</dt>
+            <dd>main</dd>
+          </div>
+          <div>
+            <dt>Build command</dt>
+            <dd>exit 0</dd>
+          </div>
+          <div>
+            <dt>Build output directory</dt>
+            <dd>/</dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="section contact-band" id="contact" aria-labelledby="contact-title">
+        <div>
+          <p class="eyebrow">Next</p>
+          <h2 id="contact-title">改成你的内容</h2>
+        </div>
+        <p>
+          编辑 <code>index.html</code>、<code>styles.css</code> 和 <code>script.js</code>，把标题、项目、链接换成你自己的信息。
+        </p>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>Ready for Cloudflare Pages</span>
+      <button class="theme-toggle" type="button" aria-label="切换主题">切换主题</button>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
