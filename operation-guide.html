@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="GitHub + Cloudflare Workers & Pages 静态网页完整操作指南。">
+    <title>GitHub 网页部署操作指南</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="topbar" aria-label="站点导航">
+      <a class="brand" href="index.html" aria-label="返回首页">
+        <span class="brand-mark">GH</span>
+        <span>部署指南</span>
+      </a>
+      <nav class="nav-links" aria-label="指南导航">
+        <a href="#prepare">准备</a>
+        <a href="#github">GitHub</a>
+        <a href="#cloudflare">Cloudflare</a>
+        <a href="#update">更新</a>
+        <a href="index.html">首页</a>
+      </nav>
+    </header>
+
+    <main class="guide-page">
+      <section class="guide-hero" aria-labelledby="guide-title">
+        <div>
+          <p class="eyebrow">Operation Guide</p>
+          <h1 id="guide-title">GitHub 网页部署完整操作指南</h1>
+          <p class="hero-text">
+            这份指南适合把本地静态网页上传到 GitHub，并通过 Cloudflare Workers & Pages 发布成公网网址。
+          </p>
+        </div>
+        <aside class="guide-summary" aria-label="快速结果">
+          <strong>最终效果</strong>
+          <p>本地文件 push 到 GitHub 后，Cloudflare 自动部署。</p>
+          <code>https://项目名.用户名.workers.dev</code>
+        </aside>
+      </section>
+
+      <section class="guide-section" id="prepare" aria-labelledby="prepare-title">
+        <p class="eyebrow">Step 0</p>
+        <h2 id="prepare-title">准备内容</h2>
+        <div class="check-grid">
+          <article>
+            <h3>需要的账号</h3>
+            <ul>
+              <li>GitHub 账号，用来存放网页代码。</li>
+              <li>Cloudflare 账号，用来把网页部署到公网。</li>
+            </ul>
+          </article>
+          <article>
+            <h3>本地文件</h3>
+            <ul>
+              <li><code>index.html</code>：网页主体。</li>
+              <li><code>styles.css</code>：网页样式。</li>
+              <li><code>script.js</code>：网页交互。</li>
+              <li><code>_headers</code>：Cloudflare 安全响应头配置。</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section class="guide-section" id="github" aria-labelledby="github-title">
+        <p class="eyebrow">Step 1</p>
+        <h2 id="github-title">在 GitHub 创建仓库并上传网页</h2>
+        <ol class="steps">
+          <li>打开 <a href="https://github.com/" target="_blank" rel="noreferrer">github.com</a> 并登录账号。</li>
+          <li>右上角点击 <strong>+</strong>，选择 <strong>New repository</strong>。</li>
+          <li>在 <strong>Repository name</strong> 输入仓库名，例如 <code>mini-game-site</code>。</li>
+          <li>选择 <strong>Public</strong>。不要勾选 <strong>Add a README file</strong>，因为本地已经有文件。</li>
+          <li>点击 <strong>Create repository</strong>。</li>
+          <li>复制 GitHub 给出的仓库地址，格式通常是 <code>https://github.com/用户名/仓库名.git</code>。</li>
+        </ol>
+
+        <div class="command-block">
+          <div class="command-title">第一次上传命令</div>
+          <pre><code>git remote add origin https://github.com/你的用户名/mini-game-site.git
+git add .
+git commit -m "Initial Cloudflare site"
+git branch -M main
+git push -u origin main</code></pre>
+        </div>
+
+        <p class="note">
+          如果已经添加过 GitHub 地址，第一行改成
+          <code>git remote set-url origin https://github.com/你的用户名/mini-game-site.git</code>。
+        </p>
+      </section>
+
+      <section class="guide-section" id="cloudflare" aria-labelledby="cloudflare-title">
+        <p class="eyebrow">Step 2</p>
+        <h2 id="cloudflare-title">在 Cloudflare 部署网站</h2>
+        <ol class="steps">
+          <li>打开 <a href="https://dash.cloudflare.com/" target="_blank" rel="noreferrer">Cloudflare Dashboard</a> 并登录。</li>
+          <li>进入 <strong>Workers & Pages</strong>。</li>
+          <li>点击 <strong>Create application</strong> 或 <strong>创建应用程序</strong>。</li>
+          <li>选择 <strong>Pages</strong> 或静态资源部署入口，然后点击 <strong>Connect to Git</strong>。</li>
+          <li>授权并选择刚刚创建的 GitHub 仓库。</li>
+          <li>项目名可以填写 <code>mini-game-site</code>，生产分支选择 <code>main</code>。</li>
+          <li>构建设置按下面表格填写，然后点击 <strong>Save and Deploy</strong>。</li>
+        </ol>
+
+        <table class="settings-table">
+          <thead>
+            <tr>
+              <th>设置项</th>
+              <th>填写内容</th>
+              <th>说明</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Production branch</td>
+              <td><code>main</code></td>
+              <td>GitHub 的主分支。</td>
+            </tr>
+            <tr>
+              <td>Build command</td>
+              <td><code>exit 0</code></td>
+              <td>静态 HTML 不需要构建，直接跳过构建。</td>
+            </tr>
+            <tr>
+              <td>Build output directory</td>
+              <td><code>/</code></td>
+              <td>网页文件就在仓库根目录。</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="guide-section" id="enable-url" aria-labelledby="enable-title">
+        <p class="eyebrow">Step 3</p>
+        <h2 id="enable-title">开启 workers.dev 访问网址</h2>
+        <ol class="steps">
+          <li>部署完成后，进入项目页面的 <strong>域名</strong> 或 <strong>Domains</strong> 标签。</li>
+          <li>在 <strong>工人网址</strong> 或 <strong>workers.dev</strong> 区域找到生产环境地址。</li>
+          <li>把第一行 <strong>制作</strong> 或 <strong>Production</strong> 右侧的开关打开。</li>
+          <li>开启后访问类似下面的网址。</li>
+        </ol>
+
+        <div class="url-box">
+          <span>示例网址</span>
+          <a href="https://mini-game-site.soneqerjas.workers.dev" target="_blank" rel="noreferrer">
+            https://mini-game-site.soneqerjas.workers.dev
+          </a>
+        </div>
+
+        <p class="note">
+          预览环境那一行通常可以先不用开。普通访问只需要开启生产环境地址。
+        </p>
+      </section>
+
+      <section class="guide-section" id="update" aria-labelledby="update-title">
+        <p class="eyebrow">Step 4</p>
+        <h2 id="update-title">以后怎么更新网站</h2>
+        <p>
+          修改本地的 <code>index.html</code>、<code>styles.css</code> 或 <code>script.js</code> 后，在当前项目目录运行：
+        </p>
+        <div class="command-block">
+          <div class="command-title">日常更新命令</div>
+          <pre><code>git add .
+git commit -m "Update site"
+git push</code></pre>
+        </div>
+        <p>
+          GitHub 收到新代码后，Cloudflare 会自动重新部署。通常等几十秒到几分钟，再刷新网页即可看到新版本。
+        </p>
+      </section>
+
+      <section class="guide-section" id="faq" aria-labelledby="faq-title">
+        <p class="eyebrow">Help</p>
+        <h2 id="faq-title">常见问题</h2>
+        <details>
+          <summary>打开网址显示 404 怎么办？</summary>
+          <p>先确认 Cloudflare 部署记录是成功状态，再确认 <strong>Domains</strong> 里的生产环境 workers.dev 开关已经开启。</p>
+        </details>
+        <details>
+          <summary>push 后网站没有变化怎么办？</summary>
+          <p>进入 Cloudflare 项目的 <strong>Deployments</strong> 页面，看最新部署是否完成。完成后按 <kbd>Ctrl</kbd> + <kbd>F5</kbd> 强制刷新浏览器。</p>
+        </details>
+        <details>
+          <summary>Git 提示 remote origin already exists 怎么办？</summary>
+          <p>说明已经绑定过仓库地址。运行 <code>git remote set-url origin 仓库地址</code> 替换即可。</p>
+        </details>
+        <details>
+          <summary>想绑定自己的域名怎么办？</summary>
+          <p>在 Cloudflare 项目的 <strong>Domains</strong> 页面点击 <strong>Add custom domain</strong>，按提示输入自己的域名并完成 DNS 配置。</p>
+        </details>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>GitHub + Cloudflare 操作指南</span>
+      <button class="theme-toggle" type="button" aria-label="切换主题">切换主题</button>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
